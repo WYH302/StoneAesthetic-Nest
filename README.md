@@ -191,7 +191,7 @@ If you find this open-source prototype, benchmark protocol, or calibration kit h
 
 ```bibtex
 @article{wu2026beyond,
-  author  = {Wu, Yonghao and Gan, Wensheng},
+  author  = {Wu, Yonghao and Wu, Jiayang and Gan, Wensheng and Yu, Philip S.},
   title   = {Beyond Homogeneous Planes: Anisotropic Field-Coupled Slab Selection and Multi-Tier Nesting for Natural Stone CAD/CAM},
   journal = {IEEE Transactions on Automation Science and Engineering (Submitted Manuscript)},
   year    = {2026}
