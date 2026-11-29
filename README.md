@@ -44,9 +44,9 @@ Traditional 2D irregular nesting treats uncut sheets as homogeneous blank planes
 我们在推进这套系统的过程中走了不少弯路，也从云浮一线石材厂老板与严格复现对比中收获了几点特别真实的体会，特此坦诚记录，希望能给做类似工业视觉或排样研究的同行省下试错成本：
 
 1. **为什么补上“Stage-0 切前选板”？（来自石材厂老板的“买猪肉”比喻）**  
-   *From Cutting-Only to "Pick the Meat Before Slicing"*: 早期版本只盯着“给定一块板怎么切得最漂亮”。去请教云浮当地石材厂老板时，对方一针见血地指出：*“你们切得再好，如果前面没先选板，就像买猪肉不先挑好肉就直接下刀——挑错一块中心带暗裂的 C 级板，后面排版再厉害也是亏钱。”* 更妙的是，由于我们底层的 `60×96` 积分图流形已经把纹向、色差与裂纹统一建好，几乎没有重训任何大模型，就用 $O(G_x G_y)$ 动态规划 + `STRtree` 探测把 Stage-0 `SlabSelect` 自然接入了上游，还在中岛水槽订单上意外打通了“把坏点套进废孔里吃掉”的实用策略。
+   *From Cutting-Only to "Pick the Meat Before Slicing"*: 早期版本只盯着“给定一块板怎么切得最漂亮”。去请教云浮当地石材厂老板时，对方一针见血地指出：*“你们切得再好，如果前面没先选板，就像买猪肉不先挑好肉就直接下刀——挑错一块中心带暗裂的 C 级板，后面排版再厉害也是亏钱。”* 更妙的是，由于我们底层的 `60×96` 积分图石材场已经把纹向、色差与裂纹统一建好，几乎没有重训任何大模型，就用 $O(G_x G_y)$ 动态规划 + `STRtree` 探测把 Stage-0 `SlabSelect` 自然接入了上游，还在中岛水槽订单上意外打通了“把坏点套进废孔里吃掉”的实用策略。
 2. **踩坑 #1：把图像直接喂给 ResNet-18 / MobileNetV3 做候选打分，跨品种直接“翻车”**  
-   *Why 6-Channel CNN Rankers Collapsed (`46.8%–53.7%`) While a 3,085-Param Physics MLP Reached `100.0%`*: 我们最初也尝试用更“时髦”的 6 通道上下文 CNN（输入 `RGB + Golden Zone + 显著性 + 纹向对齐图`）来做候选排样打分，结果在按品种严格隔离的 5 折交叉验证上，`MobileNetV3-S` 只有 `53.7%`，`ResNet-18` 只有 `46.8%`——几乎退化为随机猜测。复盘发现，高维视觉骨干网络太容易死记硬背训练石材的底色纹理（色度过拟合），换到没见过的品种就失效；反而是把问题抽象回 `12` 维物理几何与流形连续性特征后，一个仅 `3,085` 参数的轻量残差 MLP 就在未知品种上稳稳达到 `100.0%` OOF 排序准确率，且在 CPU 上每秒可评估 `168 万` 个候选位姿。
+   *Why 6-Channel CNN Rankers Collapsed (`46.8%–53.7%`) While a 3,085-Param Physics MLP Reached `100.0%`*: 我们最初也尝试用更“时髦”的 6 通道上下文 CNN（输入 `RGB + Golden Zone + 显著性 + 纹向对齐图`）来做候选排样打分，结果在按品种严格隔离的 5 折交叉验证上，`MobileNetV3-S` 只有 `53.7%`，`ResNet-18` 只有 `46.8%`——几乎退化为随机猜测。复盘发现，高维视觉骨干网络太容易死记硬背训练石材的底色纹理（色度过拟合），换到没见过的品种就失效；反而是把问题抽象回 `12` 维物理几何与纹路连续性特征后，一个仅 `3,085` 参数的轻量残差 MLP 就在未知品种上稳稳达到 `100.0%` OOF 排序准确率，且在 CPU 上每秒可评估 `168 万` 个候选位姿。
 3. **踩坑 #2：`DeepCrack` 评测协议的隐蔽差异与 `BatchNorm` 失效**  
    *Uncovering DeepCrack Protocol Gaps (`8.0%` vs `85.0%` Parent Overlap) and Zero-BN Stability*: 我们在做裂纹分割对比时一度疑惑为什么自己模型比近两年文献指标低了好几个点。逐行核对开源评测脚本后才发现两个容易踩的大坑：① Liu et al. (2019) 官方 `300/237` 划分严格按场景隔离（父图前缀重叠仅 `8.0%`），而近两年许多论文将全部 `537` 张图混洗后按 `7:1:2` 随机切分（同一母图裁剪块的训练/测试重叠高达 `85.0%`），且采用全库像素聚合 mIoU 与峰值归一化 F1；② 细长裂纹前景像素占比极低，标准 `BatchNorm` 在小批量下极易产生统计漂移。切换为无 `BatchNorm` 架构（`GroupNorm`/`LayerNorm`）并引入 `k=13` 方向大核结构卷积（`CrackSeg-CNX-SDM`）后，在双协议上均获得了稳定提升。因此我们在论文与仓库中坚持**双协议透明汇报**，避免误导读者。
 4. **踩坑 #3：深色玉石上的暗裂提取，以及为什么不用无约束 LLM 直接解析工厂订单**  
@@ -168,7 +168,7 @@ StoneAesthetic-Nest/
 ├── src/
 │   ├── vision/                 # Homography calibration, adaptive crack buffering, 60×96 integral field & SlabSelect
 │   ├── llm_compiler/           # Deterministic clause-scoped 3-tier order AST compiler & CNS-FR spillover loop
-│   ├── solver_core/            # STRtree index, bi-level 12-D neural manifold nesting, bookmatching & RAC-Checker
+│   ├── solver_core/            # STRtree index, bi-level 12-D field-coupled nesting, bookmatching & RAC-Checker
 │   └── ui_dxf/                 # 13-layer GTSP/common-line AutoCAD R2010 DXF exporter, Dry-Lay renderer & Web API
 ├── quickstart_demo.py          # One-command end-to-end demonstration script
 ├── requirements.txt            # Minimal verified Python dependencies
