@@ -1,7 +1,7 @@
 # StoneAesthetic-Nest
 
-**Beyond Homogeneous Planes: Anisotropic Manifold-Coupled Slab Selection and Multi-Tier Nesting for Natural Stone CAD/CAM**  
-**超越均匀平面假设：面向天然石材加工的各向异性流形耦合切前选板与多级套裁 CAD/CAM 开源原型**
+**Beyond Homogeneous Planes: Anisotropic Field-Coupled Slab Selection and Multi-Tier Nesting for Natural Stone CAD/CAM**  
+**超越均匀平面假设：面向天然石材加工的各向异性场耦合切前选板与多级套裁 CAD/CAM 开源原型**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](requirements.txt)
@@ -9,7 +9,7 @@
 [![RAC-Checker](https://img.shields.io/badge/Geometry-100%25_RAC--Checker_Verified-0072B2.svg)](#benchmark-summary--核心实验结果)
 
 <p align="center">
-  <img src="assets/framework_architecture.png" width="96%" alt="StoneAesthetic-Nest Three-Pillar Manifold Architecture"/>
+  <img src="assets/framework_architecture.png" width="98%" alt="StoneAesthetic-Nest Field-Coupled CAD/CAM Architecture"/>
 </p>
 
 > **Note / 写在前面**：本项目是我们在天然石材智能加工方向上的一次持续探索与开源实现。受限于实验条件与工厂实切测试覆盖范围，代码与算法中难免存在考虑不周之处，**诚挚欢迎学术界与石材工业界同行提出批评指正、提交 Issue 或交流落地经验**。  
@@ -22,20 +22,20 @@
 ### English
 Traditional 2D irregular nesting treats uncut sheets as homogeneous blank planes and optimizes scalar area utilization. On natural anisotropic stone—marble, landscape onyx, and travertine—applying area-maximizing packers directly leads to **commercial value inversion**: even at identical raw utilization, left-bottom compaction breaks multi-panel feature walls across mortar joints, rotates elongated stair treads or window sills across natural veins, and ignores upstream warehouse slab selection.
 
-**StoneAesthetic-Nest** lifts each raw slab photograph into a unified **Anisotropic Aesthetic-Structural Manifold** ($\mathcal{M}_{\text{slab}}$, combining projective orthorectification, luminance-adaptive Minkowski fracture buffering, a `60×96` integral-image 2D structure-tensor orientation field $\theta_{\text{flow}}(x,y)$, and a *Golden Vein Zone* $\Omega_{\text{gold}}$) and unifies three tightly coupled pillars on top of it:
+**StoneAesthetic-Nest** maps each raw slab photograph once onto a unified, metric-calibrated **Anisotropic Slab Field** ($\mathcal{M}_{\text{slab}}$, combining projective orthorectification, luminance-adaptive Minkowski fracture buffering, a `60×96` integral-image 2D structure-tensor orientation field $\theta_{\text{flow}}(x,y)$, and a *Golden Vein Zone* $\Omega_{\text{gold}}$) and unifies three coupled stages on top of it:
 
-1. **Pillar I — `SlabSelect` (Stage-0 Pre-Cutting Slab Grading & Warehouse Selection)**: Grades raw racks (`0–100`, commercial tiers `A+ / A / B / C`) via exact $O(G_x G_y)$ largest-clean-rectangle dynamic programming and screens candidate racks in **`93.8 ms/slab`** (`1.13 s` per 12-slab rack) using `STRtree` spatial probing—including proactive **Defect-in-Cutout Absorption** that places hollow kitchen-island sink cutouts directly over compact central flaws.
-2. **Pillar II — `ManifoldNest` (Polymorphic Compilation & Bi-Level Manifold Nesting)**: Pairs a deterministic clause-scoped workshop order AST compiler (`30/30` adversarial colloquial Chinese match) with a compact **3,085-parameter 12-D residual ranker** (`AestheticVeinRankerMLP`, `100.0%` 5-fold OOF ranking accuracy on unseen stone varieties, CPU-only) with Tier-2 strip-capacity lookahead, collinear `0.0°`-error bridge-saw rails, shape-matched honeycomb/hex/sink-hole *Part-in-Part* (PiP) remnant harvesting, and zero-distortion `CNS-FR` multi-slab spillover.
-3. **Pillar III — `CertifyCAM` (Independent Certification & Hybrid 5-Axis CAM Delivery)**: Certifies `100%` of layouts via independent reconstructive geometry checking (`RAC-Checker`) before compiling synchronized **13-layer AutoCAD R2010 `.dxf`** toolpaths (compatible with mainstream 5-axis CNC bridge-saw and waterjet controllers, integrating 4-corner GTSP 2-Opt air-travel reduction and collinear common-line merging) alongside a **$1360\times760$ client-facing Dry-Lay Preview** and twin-slab bookmatching.
+1. **Stage-0 — `SlabSelect` (Pre-Cutting Slab Grading & Warehouse Selection)**: Grades raw racks (`0–100`, commercial tiers `A+ / A / B / C`) via exact $O(G_x G_y)$ largest-clean-rectangle dynamic programming and screens candidate racks in **`93.8 ms/slab`** (`1.13 s` per 12-slab rack) using `14×9` `STRtree` spatial probing—including proactive **Defect-in-Cutout Absorption** ($D_j \subset H_1$) that places hollow kitchen-island sink cutouts directly over compact central flaws.
+2. **Stage-1 — Bi-Level Tiered Anisotropic Nesting**: Pairs a deterministic clause-scoped workshop order AST compiler (`30/30` adversarial colloquial Chinese match) with a compact **3,085-parameter 12-D physics-feature ranker** ($f_{\Theta}(\mathbf{z})$, `100.0%` 5-fold OOF ranking accuracy on unseen stone varieties, CPU-only) with Tier-2 strip-capacity lookahead, collinear `0.0°`-error bridge-saw rails, shape-matched honeycomb/hex/sink-hole *Part-in-Part* (PiP) remnant harvesting, and zero-distortion `CNS-FR` multi-slab spillover.
+3. **Stage-2 — `RAC-Checker` Certification & 5-Axis Hybrid CAM Delivery**: Certifies `100%` of layouts via independent constructive geometry checking (`RAC-Checker`) before compiling synchronized **13-layer AutoCAD R2010 `.dxf`** toolpaths (compatible with mainstream 5-axis CNC bridge-saw and waterjet controllers, integrating 4-corner GTSP 2-Opt air-travel reduction and collinear common-line merging) alongside a client-facing Dry-Lay Preview and twin-slab bookmatching.
 
 ### 简体中文
 传统的二维不规则排样算法通常将原材料简化为均匀空白矩形，以单一的面积利用率为优化目标。但在云浮、水头、卡拉拉等地的天然奢石定制加工中，直接套用纯几何排样器往往引发严重的**“商业价值倒挂”**：哪怕利用率一模一样，紧靠左下角的几何压缩也会把多联背景墙拆成对不上纹的“阴阳脸”，把楼梯踏步/飘窗转成横纹次品，同时完全忽略了切割前“从一整架毛板里先挑出最合适那一块”的仓库选板环节。
 
-**StoneAesthetic-Nest** 将每块大板统一升维为校准后的**各向异性美学-结构流形** $\mathcal{M}_{\text{slab}}$（融合透视正射矫正、亮度自适应形态学裂纹缓冲、`60×96` 积分图二维结构张量纹向场 $\theta_{\text{flow}}(x,y)$ 与黄金主纹带 $\Omega_{\text{gold}}$），并在同一流形上闭环打通三大支柱：
+**StoneAesthetic-Nest** 将每块大板统一映射为经物理标定的**各向异性石材场** $\mathcal{M}_{\text{slab}}$（融合透视正射矫正、亮度自适应形态学裂纹缓冲、`60×96` 积分图二维结构张量纹向场 $\theta_{\text{flow}}(x,y)$ 与黄金主纹带 $\Omega_{\text{gold}}$），并在同一共享场上闭环打通三个阶段：
 
-1. **支柱 I — `SlabSelect`（Stage-0 切前智能选板与仓库匹配）**：基于 $O(G_x G_y)$ 最大无裂矩形动态规划输出 `0–100` 质量分与 `A+/A/B/C` 等级，并以 **`93.8 ms/板`** 的速度结合 `STRtree` 空间索引完成订单感知筛选，支持中岛水槽 **“以孔吃裂”（Defect-in-Cutout Absorption）**，把小型中心瑕疵自动套进水槽废孔中消化。
-2. **支柱 II — `ManifoldNest`（多变订单编译与两级流形套裁）**：结合确定性子句级 AST 订单编译器（30 条口语化对抗订单 `30/30` 零幻觉解析）、轻量级 **3,085 参数 12 维物理残差排序网**（纯 CPU 运行，未知品种 5 折交叉验证排序准确率 `100.0%`）、二级长条容量前瞻与回溯、`0.0°` 顺纹桥切共线排布、水槽孔内套裁（PiP）与蜂窝/六边形余料回收，以及拒绝缩尺的 `CNS-FR` 跨板溢出恢复机制。
-3. **支柱 III — `CertifyCAM`（独立几何验收与 5 轴混合数控交付）**：所有结果先经独立重构验收器 `RAC-Checker` 100% 几何核验，再同步导出兼容主流五轴桥切/水刀控制器的 **13 层 AutoCAD R2010 `.dxf`** 加工图纸（含 4 角点 GTSP 2-Opt 空程优化、桥切共线合并与安全穿孔点）、**$1360\times760$ 客户干铺签字图**以及双板镜面对纹（Bookmatching）。
+1. **Stage-0 — `SlabSelect`（切前智能选板与仓库匹配）**：基于 $O(G_x G_y)$ 最大无裂矩形动态规划输出 `0–100` 质量分与 `A+/A/B/C` 等级，并以 **`93.8 ms/板`** 的速度结合 `14×9` `STRtree` 空间索引完成订单感知筛选，支持中岛水槽 **“以孔吃裂”（Defect-in-Cutout Absorption, $D_j \subset H_1$）**，把小型中心瑕疵自动套进水槽废孔中消化。
+2. **Stage-1 — 双层分级各向异性套裁**：结合确定性子句级 AST 订单编译器（30 条口语化对抗订单 `30/30` 零幻觉解析）、轻量级 **3,085 参数 12 维物理特征排序网** $f_{\Theta}(\mathbf{z})$（纯 CPU 运行，未知品种 5 折交叉验证排序准确率 `100.0%`）、二级长条容量前瞻与回溯、`0.0°` 顺纹桥切共线排布、水槽孔内套裁（PiP）与蜂窝/六边形余料回收，以及拒绝缩尺的 `CNS-FR` 跨板溢出恢复机制。
+3. **Stage-2 — `RAC-Checker` 独立几何验收与 5 轴混合数控交付**：所有结果先经独立重构验收器 `RAC-Checker` 100% 几何核验，再同步导出兼容主流五轴桥切/水刀控制器的 **13 层 AutoCAD R2010 `.dxf`** 加工图纸（含 4 角点 GTSP 2-Opt 空程优化、桥切共线合并与安全穿孔点）、客户干铺签字图以及双板镜面对纹（Bookmatching）。
 
 ---
 
@@ -142,7 +142,7 @@ External C++/Rust baselines run as unmodified compiled official binaries (`3.67 
 | **Stage-0 `SlabSelect` Top-3 (Ours)** | **3,929.32** | **+847.0 (+27.5%)** | **98.2%** | 7.55 s/order | 3.4× | **100.0%** |
 | Exhaustive 12-Slab Full-Nest Oracle | 4,003.12 | +920.8 (+29.9%) | 100.0% | 25.68 s/order | 1.0× | 100.0% |
 
-### 3. Zero-Shot Real-World Transfer on `RealStone-28` (`28` Unseen Commercial & Yunfu Factory Slabs, Frozen Weights)
+### 3. Frozen-Weight Cross-Domain Transfer on `RealStone-28` (`28` Unseen Commercial & Yunfu Factory Slabs)
 - **Full `RealStone-28` (`N=28`)**: `100.0%` `RAC-Checker` verified in `2.05 s/slab` CPU nesting, matching `PackingSolver`'s utilization (`56.5%` vs. `56.6%`) while achieving **`89.3%`** seam continuity, **`94.7%`** Golden-Zone capture, **`0.0°`** strip error, and **`CNY 3,871`** net profit (**`2.16×`** `PackingSolver`, **`5.29×`** `Sparrow v0.3`, $p = 7.45 \times 10^{-9}$), with `-78.9%` GTSP air travel and `-46.1%` bridge-saw passes.
 - **First-Hand Yunfu Factory Full Slabs (`N=4`, true `3200×1800` & `2920×2040 mm`)**: Exact `54.6%` utilization parity with `PackingSolver` at **`2.30×`** net profit (`CNY 3,860` vs. `CNY 1,680`).
 - **Licensing Compliance**: To respect commercial photography rights, raw third-party photographs from `RealStone-28` remain strictly local and are not redistributed in this public repository. All public visual demos and CC0 sample textures in `examples/sample_slabs/` come from [AmbientCG](https://ambientcg.com/) (`CC0 1.0`).
@@ -191,9 +191,9 @@ If you find this open-source prototype, benchmark protocol, or calibration kit h
 
 ```bibtex
 @article{wu2026beyond,
-  author  = {Wu, Yonghao},
-  title   = {Beyond Homogeneous Planes: Anisotropic Manifold-Coupled Slab Selection and Multi-Tier Nesting for Natural Stone CAD/CAM},
-  journal = {IEEE Transactions Manuscript Preprint},
+  author  = {Wu, Yonghao and Gan, Wensheng},
+  title   = {Beyond Homogeneous Planes: Anisotropic Field-Coupled Slab Selection and Multi-Tier Nesting for Natural Stone CAD/CAM},
+  journal = {IEEE Transactions on Automation Science and Engineering (Submitted Manuscript)},
   year    = {2026}
 }
 ```
